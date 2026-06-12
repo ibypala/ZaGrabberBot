@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: tg_downloader_bot
+    volumes:
+      - ./downloads:/app/downloads
+      - ./logs:/app/logs
+      - ./queue:/app/queue
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - DOWNLOAD_PATH=/app/downloads
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENABLE_TELEGRAM_LOGGING=${ENABLE_TELEGRAM_LOGGING:-false}
+      - QUEUE_MAX_SIZE=10
+      - QUEUE_CONCURRENT_LIMIT=3
+    restart: unless-stopped
+    cap_add:
+      - SYS_PTRACE
+    networks:
+      - bot_network
+
+networks:
+  bot_network:
+    driver: bridge

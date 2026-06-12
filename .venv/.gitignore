@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Директории
+venv/
+.venv/
+ENV/
+.env.local
+
+# Двойники
+.DS_Store
+.mypy_cache/
+.idea/
+.vscode/
+
+# Логгеры и файлы с данными
+logs/*.log
+downloads/
+*.mp4
+*.mp3
+*.txt
+
+# Docker
+Dockerfile.*
+*.dockerignore
